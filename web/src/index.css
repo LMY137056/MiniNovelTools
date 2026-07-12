@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 得意黑 Smiley Sans - 中文展示字体 */
+@font-face {
+  font-family: "Smiley Sans";
+  src: url("/fonts/SmileySans-Oblique.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==================== 3 种主题（遵守设计理念：深色+暖色点缀，无紫色） ==================== */
+/* Theme 1: ember 暗夜余烬（默认）— 深黑 + 橙暖 */
+:root, [data-theme="ember"] {
+  --background: #0a0908;
+  --background-rgb: 10, 9, 8;
+  --foreground: #f0f0f5;
+  --muted: #1a1a24;
+  --muted-foreground: #8a8a9a;
+  --border: rgba(255, 255, 255, 0.08);
+  --card: rgba(255, 255, 255, 0.05);
+  --card-foreground: #f0f0f5;
+  --primary: #f97316;
+  --primary-foreground: #ffffff;
+  --accent: #ff7a18;
+  --accent-2: #ffb347;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --theme-gradient: linear-gradient(135deg, #ff7a18, #ffb347);
+}
+/* Theme 2: abyss 深渊之蓝 — 大黑 + 五彩斑斓的蓝（保留橙暖点缀） */
+[data-theme="abyss"] {
+  --background: #04060f;
+  --background-rgb: 4, 6, 15;
+  --foreground: #eef2ff;
+  --muted: #0d1426;
+  --muted-foreground: #94a3b8;
+  --border: rgba(76, 201, 240, 0.1);
+  --card: rgba(76, 201, 240, 0.04);
+  --card-foreground: #eef2ff;
+  --primary: #4cc9f0;
+  --primary-foreground: #04060f;
+  --accent: #4895ef;
+  --accent-2: #ff7a18;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --theme-gradient: linear-gradient(135deg, #4cc9f0, #4895ef);
+}
+/* Theme 3: amber 晨曦琥珀 — 深褐 + 琥珀金（更柔和暖色） */
+[data-theme="amber"] {
+  --background: #0d0a06;
+  --background-rgb: 13, 10, 6;
+  --foreground: #fef3c7;
+  --muted: #1c1810;
+  --muted-foreground: #92854a;
+  --border: rgba(251, 191, 36, 0.1);
+  --card: rgba(251, 191, 36, 0.04);
+  --card-foreground: #fef3c7;
+  --primary: #f59e0b;
+  --primary-foreground: #0d0a06;
+  --accent: #fbbf24;
+  --accent-2: #fb923c;
+  --accent-foreground: #0d0a06;
+  --destructive: #ef4444;
+  --theme-gradient: linear-gradient(135deg, #f59e0b, #fbbf24);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Space Grotesk", "Smiley Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  line-height: 1.6;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Selection */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #f0f0f5;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* 主题感知背景色：跟随 data-theme 切换 */
+  .bg-app {
+    background-color: var(--background);
+  }
+  .bg-app-70 {
+    background-color: rgba(var(--background-rgb), 0.7);
+  }
+}
